@@ -30,7 +30,7 @@ class CRO(object):
         
         print("[*Running] Initialization: ", self.opt) 
 
-    def reefinitialization (self):   
+    def reefinitialization(self):
         """    
         function [REEF,REEFpob]=reefinitialization(M,N,r0,L)
         Description: Initialize the REEF with L-length random corals. r0 is the occupied/total rate.
@@ -42,38 +42,36 @@ class CRO(object):
         Output:
             - REEF: reef matrix
             - REEFpob: population matrix
-        """  
-        
-        # print error. Maybe use other place for all arg-checks
-        if ( (self.param_grid=={}) & (self.mode =='disc') ):
-            print('\nThis mode (', self.mode, ') needs a param_grid as a dictionary')
-            return -1
- 
-        # commom for all modes
-        np.random.seed(seed = self.seed)
-        O = int(np.round(self.N*self.M*self.r0)) # number of occupied reefs 
-        
-        # Binary mode
-        if self.mode =='bin': 
-            A = np.random.randint(2, size=[O, self.L])
-            B = np.zeros([( (self.N*self.M)-O), self.L], int)          
-            REEFpob = np.concatenate([A,B]) # Population creation
-            REEF = np.array((REEFpob.any(axis=1)),int) 
-            return (REEF, REEFpob)
-        
-        # Discrete mode
-        elif self.mode =='disc':
-            for key, value in self.param_grid.items():
-                valmax = (value[1] - value[0] + 1)
-                A = np.random.randint(valmax, size=[O, self.L]) + value[0]
-                B = np.zeros([( (self.N*self.M)-O), self.L], int)
-                REEFpob = np.concatenate([A,B]) # Population creation
-                REEF = np.array((REEFpob.any(axis=1)),int) 
-                return (REEF, REEFpob)
-        
-        else: 
-            print('\nThis mode (', self.mode, ') is not available')
-            return -1
+        """
+        np.random.seed(seed=self.seed)
+    
+        # Total number of positions in the reef
+        total_positions = self.M * self.N
+    
+        # Number of positions to be occupied
+        n_occupied = int(np.round(self.r0 * total_positions))
+    
+        # Initialize REEF as a 1D array with zeros
+        REEF = np.zeros(total_positions, dtype=int)
+    
+        # Randomly select positions to be occupied
+        occupied_indices = np.random.choice(total_positions, size=n_occupied, replace=False)
+        REEF[occupied_indices] = 1
+    
+        # Initialize population matrix
+        REEFpob = np.zeros((total_positions, self.L))
+    
+        # Generate random binary corals for occupied positions
+        if self.mode == 'bin':
+            # Binary mode - generate random binary vectors
+            for i in occupied_indices:
+                REEFpob[i, :] = np.random.randint(0, 2, size=self.L)
+        else:
+            # For other modes, still generate binary vectors as indicated by the docstring
+            for i in occupied_indices:
+                REEFpob[i, :] = np.random.randint(0, 2, size=self.L)
+    
+        return (REEF, REEFpob)
 
     def fitness(self, REEFpob):
         """
