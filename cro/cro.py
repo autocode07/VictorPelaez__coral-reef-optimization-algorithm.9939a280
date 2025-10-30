@@ -326,27 +326,24 @@ class CRO(object):
 
     def plot_results(self, Bestfitness, Meanfitness):
             import matplotlib.pyplot as plt
-            
+        
             ngen = range(self.Ngen+1)  
             fig, ax = plt.subplots()
             ax.grid(True)
             ax.plot(ngen, Bestfitness, 'b')     
             ax.plot(ngen, Meanfitness, 'r--')           
             plt.xlabel('Number of generation')
-            
-            if self.opt=='min': legend_place = (1,1);
+        
+            if self.opt=='min': pass
             else: legend_place = (1,.3);
             plt.legend(['Best fitness', 'Mean fitness'], bbox_to_anchor=legend_place)
-            
-            
-            titlepro = ' Problem with Length vector (L): ' + str(self.L)
             titlepar = 'Ngen: '+ str(self.Ngen)+', N: '+str(self.N)+', M: '+ str(self.M)+', Fb: '+str(self.Fb)+', Fa: '+str(self.Fa)+', Fd: '+str(self.Fd)+', Pd: '+ str(self.Pd)
 
             plt.title( titlepro+'\n'+ titlepar)
-            
+        
             ax.scatter(self.Ngen, Bestfitness[-1])
             ax.annotate('Best: ' + str(Bestfitness[-1]) , (self.Ngen, Bestfitness[-1]))
-            
+        
             plt.show()
 
     def fit(self, X=None, y=None, clf=None):
