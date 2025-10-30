@@ -224,11 +224,6 @@ class CRO(object):
             else:                  # occupied coral
                 fitness_comparison = larva_fitness < REEFfitness[reef_indices]
 
-                if np.any(fitness_comparison):
-                    reef_index = reef_indices[np.where(fitness_comparison)[0][0]]
-                    REEF, REEFpob, REEFfitness = self._settle_larvae(larva, larva_fitness, REEF,
-                                                                     REEFpob, REEFfitness, reef_index)
-
         return (REEF,REEFpob,REEFfitness)
 
     def budding(self, REEF, REEFpob, fitness):
