@@ -169,16 +169,16 @@ class CRO(object):
         
         return ISlarvae
 
-    def _settle_larvae(self, larvae, larvaefitness,  REEF, REEFpob, REEFfitness, indices):
+    def _settle_larvae(self, larvae, larvaefitness, REEF, REEFpob, REEFfitness,
+        indices):
         """
         Description:
             Settle the given larvae in the REEF in the given indices
         """
-        REEF[indices] = 1
-        REEFpob[indices, :] = larvae
-        REEFfitness[indices] = larvaefitness
-
-        return REEF, REEFpob, REEFfitness
+        for i, index in enumerate(indices):
+            REEF[index] = 1  # Mark reef position as occupied
+            REEFpob[index] = larvae[i].copy()  # Place larva in reef population
+            REEFfitness[index] = larvaefitness[i]  # Update fitness at that position
 
     def larvaesettling(self, REEF, REEFpob, REEFfitness, larvae, larvaefitness):
         """
