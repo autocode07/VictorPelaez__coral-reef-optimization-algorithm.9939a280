@@ -5,7 +5,7 @@ import os
 import time
 import numpy as np
 
-class CRO(object):
+class CRO():
     def __init__(self, Ngen, N, M, Fb, Fa, Fd, r0, k, Pd, fitness_coral, opt, L=None,
                  ke = 0.2, seed=13, mode='bin', param_grid={}, verbose=False):
         
