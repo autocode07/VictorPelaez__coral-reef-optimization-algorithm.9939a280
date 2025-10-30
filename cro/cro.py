@@ -143,15 +143,10 @@ class CRO(object):
         Output:
             - ISlarvae: created larvae
         """
-        
-        Fb = self.Fb
-        
+    
         #get the brooders
         np.random.seed(seed = self.seed)
         nbrooders= int(np.round((1-Fb)*np.sum((REEF))))
-        #nbrooders = int(np.round((1-Fb)*REEF.shape[0]))
-
-        p = np.where(REEF!=0)[0] 
         a = np.random.permutation(p)
         brooders= a[0:nbrooders]
         brooders=REEFpob[brooders, :]
@@ -160,13 +155,11 @@ class CRO(object):
         if type_brooding == 'bin':
             A = np.random.randint(2, size=brooders.shape)
             ISlarvae = (brooders + A) % 2
-            
+        
         if type_brooding == 'op_mutation':
-            # one point mutation
-            pos = np.random.randint(brooders.shape[1], size=(1, nbrooders))
             brooders[range(brooders.shape[0]), pos] = np.logical_not(brooders[range(brooders.shape[0]), pos])
             ISlarvae = brooders
-        
+    
         return ISlarvae
 
     def _settle_larvae(self, larvae, larvaefitness,  REEF, REEFpob, REEFfitness, indices):
