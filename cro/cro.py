@@ -104,9 +104,6 @@ class CRO(object):
         np.random.seed(seed = self.seed)
         nspawners = int(np.round(Fb*np.sum(REEF)))
 
-        if (nspawners%2) !=0: 
-            nspawners=nspawners-1
-
         # get spawners and divide them in two groups
         p = np.where(REEF!=0)[0]
         a = np.random.permutation(p)
@@ -117,13 +114,13 @@ class CRO(object):
         # get crossover mask for some of the methods below
         (a,b) = spawners1.shape
         mask = np.random.randint(2, size=[a,b])
-        
+    
         # all zeros and all ones doesn't make sense, Not produces crossover
         pos = np.where(np.sum(mask, axis= 1)==0)[0] 
         mask[pos, np.random.randint(self.L, size=[len(pos)])] = 1
         pos = np.where(np.sum(mask, axis= 1)==1)[0]
         mask[pos, np.random.randint(self.L, size=[len(pos)])] = 0
-        
+    
         notmask = np.logical_not(mask)
 
         ESlarvae1 = np.multiply(spawners1, np.logical_not(mask)) + np.multiply(spawners2, mask)
