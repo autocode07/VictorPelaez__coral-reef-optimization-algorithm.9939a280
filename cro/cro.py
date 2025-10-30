@@ -213,22 +213,6 @@ class CRO(object):
         larvae = larvae[len(free):, :]  # update larvae
         larvaefitness = larvaefitness[len(free):] 
 
-        for larva, larva_fitness in zip(larvae, larvaefitness):
-            reef_indices = np.random.randint(nREEF, size=k)
-            reef_index = reef_indices[0]
-
-            if not REEF[reef_index]: # empty coral
-                REEFpob[reef_index] = larva
-                REEFfitness[reef_index] = larva_fitness
-                REEF[reef_index] = 1
-            else:                  # occupied coral
-                fitness_comparison = larva_fitness < REEFfitness[reef_indices]
-
-                if np.any(fitness_comparison):
-                    reef_index = reef_indices[np.where(fitness_comparison)[0][0]]
-                    REEF, REEFpob, REEFfitness = self._settle_larvae(larva, larva_fitness, REEF,
-                                                                     REEFpob, REEFfitness, reef_index)
-
         return (REEF,REEFpob,REEFfitness)
 
     def budding(self, REEF, REEFpob, fitness):
